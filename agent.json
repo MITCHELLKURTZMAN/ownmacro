@@ -1,0 +1,83 @@
+{
+  "name": "Macro",
+  "brand": "Own Macro",
+  "url": "https://ownmacro.com/",
+  "tagline": "The macro tracker its creator actually used every day for 6+ months, sticky from day one. Self-hosted source code your AI agent sets up for you.",
+  "description": "Macro is a private, single-user nutrition and macro tracker sold as complete self-hosted source code. Buy the zip once, hand it to Hermes, OpenClaw, Claude Code, Cursor, Codex, or Grok Bot, and the agent installs it on the buyer's own machine using the included AGENT_SETUP.md.",
+  "version": "1.0",
+  "pricing": {
+    "model": "one-time purchase",
+    "currency": "USD",
+    "launch_price": 29,
+    "launch_price_note": "Launch price for the first 25 buyers",
+    "standard_price": 39,
+    "subscription": false,
+    "refunds": "All sales final. The complete downloadable source code is delivered immediately, so refunds are not offered.",
+    "checkout_url": "https://mitchverse40.gumroad.com/l/ownmacro"
+  },
+  "license": "Commercial personal-use license: personal and household self-hosting and private modification allowed; redistribution, resale, and public or multi-tenant hosting not allowed.",
+  "tech_stack": {
+    "runtime": "Node.js 22 or newer, or Docker with Compose",
+    "runtime_npm_dependencies": 0,
+    "server": "Node.js built-in modules only",
+    "storage": "Local meal diary stored as JSON by default, with an optional SQLite backend using built-in node:sqlite (Node 22.13+); CSV export",
+    "network": "Binds to loopback (127.0.0.1) on port 8787 by default; optional private phone HTTPS through Tailscale Serve (Funnel off)",
+    "barcode_scanning": "Camera barcode scanning in the browser, using the native BarcodeDetector when available and a bundled ZXing decoder otherwise, including iPhone Safari",
+    "food_data_sources": [
+      "USDA FoodData Central",
+      "Open Food Facts",
+      "NIH Dietary Supplement Label Database"
+    ],
+    "optional_integrations": [
+      "Any AI model endpoint: OpenAI, Anthropic Claude, Google Gemini, xAI Grok, OpenRouter, local Ollama, or an OpenAI-compatible gateway",
+      "Google Health sync",
+      "Tailscale Serve"
+    ]
+  },
+  "setup": {
+    "estimated_time": "About 2 minutes once Node 22+ or Docker is available",
+    "supported_agents": [
+      "Hermes",
+      "OpenClaw",
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "Grok Bot"
+    ],
+    "steps": [
+      "unzip ownmacro-v1.0.zip && cd macro",
+      "cp .env.example .env",
+      "node src/server.mjs (or: docker compose up --build)",
+      "Open http://127.0.0.1:8787 and confirm /healthz returns {\"ok\":true}",
+      "Run npm run doctor and the AGENT_SETUP.md verification checklist"
+    ]
+  },
+  "capabilities": [
+    "Daily calorie, protein, carb, and fat balance against targets",
+    "Manual logging, plain-English meal logging with an optional AI key, and chat-based edits such as \"change chicken to 250 g\"",
+    "Camera barcode scanning on iPhone, Android, and desktop browsers, plus manual UPC entry",
+    "Multi-source barcode cross-checks; missing nutrients stay blank instead of fake zeros",
+    "Label-photo teaching: photograph an unknown nutrition label once and Macro remembers that barcode",
+    "Cooking, batch, and leftover math",
+    "Learned portions and one-tap \"Log my usual\"",
+    "Offline queueing",
+    "Consistency heatmap and monthly editorial nutrition notes (Deep Dive)",
+    "Complete source code, so the buyer's agent can customize targets, foods, and screens"
+  ],
+  "ai_key": "Optional. Core tracking works without one. Any AI API key can be used for plain-English meal parsing and label photos.",
+  "links": {
+    "homepage": "https://ownmacro.com/",
+    "checkout": "https://mitchverse40.gumroad.com/l/ownmacro",
+    "llms_txt": "https://ownmacro.com/llms.txt",
+    "agent_setup_md": "https://ownmacro.com/AGENT_SETUP.md",
+    "agent_json": "https://ownmacro.com/agent.json",
+    "well_known_agent_json": "https://ownmacro.com/.well-known/agent.json",
+    "comparisons": {
+      "macrofactor": "https://ownmacro.com/vs/macrofactor",
+      "cronometer": "https://ownmacro.com/vs/cronometer",
+      "myfitnesspal": "https://ownmacro.com/vs/myfitnesspal"
+    },
+    "github_companion_repo": "https://github.com/MITCHELLKURTZMAN/ownmacro",
+    "sitemap": "https://ownmacro.com/sitemap.xml"
+  }
+}
