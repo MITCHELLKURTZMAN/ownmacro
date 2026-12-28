@@ -6,6 +6,10 @@ Its creator actually used it every day for 6+ months, and it was sticky from day
 
 > This repository holds only public discovery files: this README, a public preview of the setup guide, an agent skill, and a machine-readable manifest. The paid Macro source code is **not** published here. It is delivered through the [Gumroad checkout](https://mitchverse40.gumroad.com/l/ownmacro).
 
+## Free tools for you and your agent
+
+Free, MIT-licensed nutrition calculators and a same-day meal builder are in [`free-tools/`](free-tools/). Agents can start with [`free-tools/SKILL.md`](free-tools/SKILL.md); the tools run locally on Node.js 22+ with no dependencies. You can also use the free calculators in your browser at [ownmacro.com/tools](https://ownmacro.com/tools/). These free tools are separate from the paid Macro tracker.
+
 ## Pricing
 
 - **$29 one-time launch price** for the first 25 buyers, then $39.
